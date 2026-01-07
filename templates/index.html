@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Advanced Crypto Vault</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="body">
+<div class="grid-bg"></div>
+
+<header class="header">
+    <div class="brand">
+        <span class="brand-mark">◆</span>
+        <span class="brand-text">Advanced Crypto Vault</span>
+    </div>
+    <div class="header-right">
+        <span class="badge badge-green">AES‑GCM / PBKDF2</span>
+        <span class="badge badge-cyan">Client‑side UI • Server‑side Crypto</span>
+    </div>
+</header>
+
+<main class="main">
+    <section class="panel panel-left">
+        <h2 class="panel-title">Plaintext Workspace</h2>
+        <label class="label">
+            Message
+            <textarea id="plaintext" class="textarea" placeholder="Type sensitive data here..."></textarea>
+        </label>
+        <label class="label">
+            Password / Passphrase
+            <input id="password" type="password" class="input"
+                   placeholder="Strong passphrase (min 12 chars)">
+        </label>
+
+        <div class="controls-row">
+            <button id="btn-encrypt" class="btn btn-primary">Encrypt →</button>
+            <div class="toggle-group">
+                <span class="toggle-label">Live Cyber View</span>
+                <label class="switch">
+                    <input type="checkbox" id="live-visual">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+        <p class="hint">
+            Encryption uses key stretching with PBKDF2‑HMAC‑SHA256 and a unique salt per message to resist brute‑force attacks.
+        </p>
+    </section>
+
+    <section class="panel panel-right">
+        <h2 class="panel-title">Ciphertext Workspace</h2>
+        <label class="label">
+            Encrypted Token
+            <textarea id="encrypted" class="textarea" placeholder="Encrypted output appears here..."></textarea>
+        </label>
+        <label class="label">
+            Password / Passphrase
+            <input id="password-dec" type="password" class="input"
+                   placeholder="Same passphrase used for encryption">
+        </label>
+
+        <div class="controls-row">
+            <button id="btn-decrypt" class="btn btn-secondary">← Decrypt</button>
+            <button id="btn-copy" class="btn btn-ghost">Copy Ciphertext</button>
+        </div>
+        <p class="hint">
+            Ciphertext is safe to store or transmit, but only the correct passphrase can recover the original plaintext.
+        </p>
+    </section>
+
+    <section class="panel panel-bottom">
+        <h2 class="panel-title">Security Telemetry</h2>
+        <div class="telemetry-grid">
+            <div class="telemetry-card">
+                <h3>Password Strength</h3>
+                <div id="strength-meter" class="meter">
+                    <div id="strength-bar" class="meter-bar"></div>
+                </div>
+                <p id="strength-label" class="meter-label">Waiting for input...</p>
+            </div>
+
+            <div class="telemetry-card">
+                <h3>Activity Log</h3>
+                <div id="log" class="log"></div>
+            </div>
+
+            <div class="telemetry-card">
+                <h3>Live Crypto Stream</h3>
+                <canvas id="matrix" class="matrix-canvas"></canvas>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
